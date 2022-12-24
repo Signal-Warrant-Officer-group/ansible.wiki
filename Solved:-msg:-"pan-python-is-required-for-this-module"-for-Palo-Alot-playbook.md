@@ -13,3 +13,25 @@ sudo apt install pan-python
 ```
 
 3. Check to ensure that ansible is talking to the Palo alto host. 
+```
+--- 
+-
+ hosts: firewall
+ connection: local
+ gather_facts: false
+ 
+ vars:
+  provider:
+#this is your PAFW IP Address
+   ip_address: {{ your_ip_address }}
+   username: admin
+   passworkd: GenDyn1234
+
+ collections:
+  - paloaltonetwork.panos
+  
+ tasks:
+  - name: check if ready
+    panos_check:
+     ip_address:  {{ your_ip_address }}
+ ```
